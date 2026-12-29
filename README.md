@@ -67,15 +67,14 @@ It is not a reskin. It is a re-engineering: every layer of the system — boot a
 
 | Solar Boot Animation | Branded Desktop |
 |:---:|:---:|
-| boot | desktop |
+| ![boot](docs/screenshots/boot-animation.png) | ![desktop](docs/screenshots/desktop.png) |
 
-| Xortex Terminal | System Settings |
-|:---:|:---:|
-| terminal | settings |
+| System Settings (simplified) |
+|:---:|
+| ![settings](docs/screenshots/settings.png) |
 
 </div>
 
-*(Screenshot captures are in the `docs/` folder.)*
 
 ---
 
