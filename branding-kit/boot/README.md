@@ -1,0 +1,11 @@
+# Xortex Solar Boot
+- Preview: Xortex-Solar-Boot.gif (960×540, 60 frames, continuous 3-second loop).
+- Frame sprites: frames/frame-00.png to frame-59.png (320×320, RGBA).
+- Static visual reference: boot-preview.png.
+- Original generator: source/generate.py (Python / Pillow).
+- Use logos/png/xortex-wordmark.png underneath centrally aligned orbit; background #090B0F.
+- This is an asset pack, not an enabled or tested Plymouth theme.
+- Build using the distro's existing Plymouth mechanism only when present. Preserve password, passphrase, update, filesystem-check and error messages and alternate text console. Test with encrypted and nonencrypted installs before enabling.
+- Do not display a fabricated percentage; the ring is an indeterminate loading indicator.
+- Use a static emblem if animation is unavailable.
+- Reference: https://wiki.freedesktop.org/Software/Plymouth/Scripts/

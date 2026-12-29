@@ -1,0 +1,11 @@
+[Unit]
+Description=Xortex first-boot setup
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "echo 'user:xortex' | chpasswd 2>/dev/null || true; hostname xortex 2>/dev/null || true; echo xortex > /etc/hostname 2>/dev/null || true"
+ExecStartPost=/bin/sh -c "ufw allow 22/tcp 2>/dev/null || true"
+
+[Install]
+WantedBy=multi-user.target

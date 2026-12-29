@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Ensure kernel + initramfs exist in the chroot (binary stage needs /boot/vmlinuz-*)
+if ! ls /boot/vmlinuz-* >/dev/null 2>&1; then
+    apt-get update -qq || true
+    apt-get install -y --no-install-recommends linux-image-amd64 linux-headers-amd64 || true
+fi
+
+# Rebuild initramfs so the live system boots correctly
+update-initramfs -u -k all || true
+
+# Kernel command line defaults for live boot
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/50-xortex.cfg <<'EOF'
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+EOF

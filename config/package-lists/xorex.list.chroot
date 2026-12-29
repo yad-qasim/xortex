@@ -1,0 +1,48 @@
+# Xorex core system
+live-boot
+systemd
+systemd-sysv
+linux-image-amd64
+linux-headers-amd64
+sudo
+openssh-server
+
+# Shell & base tools
+bash-completion
+curl
+wget
+git
+vim
+nano
+htop
+btop
+fastfetch
+
+# Privacy & security
+ufw
+tor
+bleachbit
+
+# Boot splash
+plymouth
+plymouth-themes
+
+# Locale & i18n (Kurdish Sorani/Sorani + Kurmanji support)
+locales
+console-setup
+keyboard-configuration
+libqrencode4
+xkb-data
+fonts-noto-core
+fonts-noto-extra
+fonts-dejavu-core
+fonts-freefont-ttf
+fonts-liberation2
+fontconfig
+fontconfig-config
+
+# Arabic-script fonts for Sorani (ckb) text rendering
+fonts-sil-scheherazade
+fonts-sil-lateef
+fonts-hosny-amiri
+fonts-noto-mono

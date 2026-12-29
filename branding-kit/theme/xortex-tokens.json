@@ -1,0 +1,9 @@
+{
+  "brand": {"name":"Xortex","displayWordmark":"XORTEX","tagline":"A new dawn for Linux.","meaning":"Xor means sun in Kurdish","version":"1.0-proposed"},
+  "core":{"midnight":"#090B0F","graphite":"#171B22","solarAmber":"#FFB547","solarFlare":"#F77B31","moonlight":"#EAEDF0","dust":"#929AA5"},
+  "dark":{"background":"#090B0F","surface":"#171B22","surfaceRaised":"#222831","border":"#343D49","text":"#EAEDF0","textSecondary":"#929AA5","accent":"#FFB547","accentHover":"#FFD083","accentPressed":"#E89B31","onAccent":"#090B0F","focus":"#FFB547","selection":"#47341C","onSelection":"#FFE2B5","success":"#79D8A3","warning":"#FFB547","error":"#FF8391","info":"#83B9FF"},
+  "light":{"background":"#F7F5F1","surface":"#FFFFFF","surfaceRaised":"#F0ECE6","border":"#CBC4BA","text":"#171B22","textSecondary":"#545C67","accent":"#925400","accentHover":"#754200","accentPressed":"#593200","onAccent":"#FFFFFF","focus":"#925400","selection":"#FCE0B5","onSelection":"#493007","success":"#176D43","warning":"#925400","error":"#AE2438","info":"#175B9E"},
+  "typography":{"interface":["Noto Sans","system sans-serif"],"terminal":["DejaVu Sans Mono","monospace"],"wordmark":"Use supplied fixed vector artwork","baseSizePx":14},
+  "geometry":{"spacingPx":[4,8,12,16,24,32],"radiiPx":{"control":6,"panel":10,"dialog":14},"focusRingPx":2,"iconSizesPx":[16,24,32,48,64,96,128,192,256,512,1024]},
+  "motion":{"fastMs":120,"standardMs":180,"dialogMs":220,"bootLoopMs":3000,"bootFrames":60,"bootFramesPerSecond":20,"reducedMotion":"Use static emblem; eliminate decorative motion"}
+}

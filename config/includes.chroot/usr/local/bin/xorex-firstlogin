@@ -1,0 +1,7 @@
+#!/bin/sh
+# Xortex plasma first-login: apply dark glassy look + wallpaper once
+sleep 3
+plasma-apply-wallpaperimage /usr/share/backgrounds/xortex/xortex-wallpaper.png >/dev/null 2>&1
+plasma-apply-colorscheme WhiteSurDark >/dev/null 2>&1 || plasma-apply-colorscheme BreezeDark >/dev/null 2>&1
+kwriteconfig6 --file kdeglobals --group General --key ColorScheme WhiteSurDark 2>/dev/null
+rm -f "$HOME/.config/autostart/xortex-firstlogin.desktop"

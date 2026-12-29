@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+# Regenerate initramfs with Plymouth splash inside the chroot
+update-initramfs -u -k all 2>/dev/null || true

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Xortex labwc autostart
+swaybg -i /usr/share/backgrounds/xortex/xortex-wallpaper.png -m fill &
+waybar -l info >/tmp/waybar.log 2>&1 &
+fnott &
+swayidle -C ~/.config/swayidle/config &
+/usr/lib/mate-polkit/polkit-mate-authentication-agent-1 2>/dev/null || /usr/lib/policykit-1-mate/polkit-mate-authentication-agent-1 2>/dev/null &
+swayosd-server 2>/dev/null &
+$HOME/.local/bin/xortex-welcome &

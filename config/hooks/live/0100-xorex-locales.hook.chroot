@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+# Generate locales: English default + Kurdish (Kurmanji ku_TR, Sorani ckb_IQ)
+cat > /etc/locale.gen <<'EOF'
+en_US.UTF-8 UTF-8
+ku_TR.UTF-8 UTF-8
+ckb_IQ.UTF-8 UTF-8
+EOF
+locale-gen
+
+# Default system locale stays English
+echo "LANG=en_US.UTF-8" > /etc/default/locale
+echo "LC_ALL=" >> /etc/default/locale
+
+# Default timezone can be overridden at boot; keep UTC for reproducible builds
+echo "Etc/UTC" > /etc/timezone
+
+# Hostname for live system
+echo "xortex" > /etc/hostname
+
+# Ensure xdg user dirs and portal work for live user
+sed -i 's/^# *\(XDG_\)/\1/' /etc/xdg/user-dirs.defaults 2>/dev/null || true

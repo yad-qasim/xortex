@@ -1,0 +1,8 @@
+PRETTY_NAME="Xortex 1.0"
+NAME="Xortex"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=trixie
+ID=xortex
+ID_LIKE=debian
+ANSI_COLOR="1;31"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Xortex boot fixes
+DefaultDependencies=no
+After=local-fs.target
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/xortex-bootfix.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

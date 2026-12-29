@@ -1,0 +1,42 @@
+/* Xortex wofi theme */
+window {
+  background-color: rgba(30, 30, 46, 0.95);
+  border: 1px solid #6272a4;
+  border-radius: 8px;
+}
+
+#input {
+  background-color: rgba(68, 71, 90, 0.8);
+  color: #f8f8f2;
+  border-radius: 6px;
+  margin: 6px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+#inner-box {
+  margin: 6px;
+}
+
+#mode-label {
+  color: #bd93f9;
+  font-weight: bold;
+}
+
+#result-list {
+  margin: 6px;
+  color: #f8f8f2;
+}
+
+#result {
+  padding: 6px;
+  border-radius: 4px;
+}
+
+#result:selected {
+  background-color: #44475a;
+}
+
+#entry {
+  padding: 6px;
+}

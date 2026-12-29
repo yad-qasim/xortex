@@ -1,0 +1,90 @@
+# Xorex desktop: KDE Plasma 6 (Wayland) - full modern desktop
+plasma-workspace
+plasma-workspace-wayland
+plasma-desktop
+kwin-wayland
+plasma-nm
+plasma-pa
+powerdevil
+systemsettings
+plasma-systemmonitor
+polkit-kde-agent-1
+xdg-desktop-portal-kde
+xdg-user-dirs
+xdg-utils
+dbus
+xwayland
+
+# Display manager
+sddm
+
+# Core apps: files, terminal, editor, viewers
+dolphin
+konsole
+kate
+gwenview
+haruna
+mpv
+ark
+spectacle
+kio-extras
+ffmpegthumbs
+kdegraphics-thumbnailers
+kde-config-gtk-style
+kvantum
+qt6ct
+
+# Icon/cursor themes
+breeze-icon-theme
+hicolor-icon-theme
+adwaita-icon-theme
+
+# Audio / network
+pipewire
+pipewire-pulse
+wireplumber
+alsa-utils
+network-manager
+
+# GPU drivers/firmware
+mesa-utils
+vulkan-tools
+intel-media-va-driver
+mesa-va-drivers
+mesa-vdpau-drivers
+firmware-amd-graphics
+firmware-misc-nonfree
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+firmware-brcm80211
+firmware-libertas
+firmware-mediatek
+firmware-linux-free
+
+# Printing
+cups
+
+# Utilities
+galculator
+p7zip-full
+unrar-free
+bleachbit
+
+# Power / misc
+acpi
+acpi-support
+upower
+brightnessctl
+playerctl
+polkitd
+geoclue-2.0
+modemmanager
+
+# Browser
+chromium
+
+# Shell: zsh with colors like Kali
+zsh
+zsh-syntax-highlighting
+zsh-autosuggestions

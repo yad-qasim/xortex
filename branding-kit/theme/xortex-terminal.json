@@ -1,0 +1,9 @@
+{
+  "name":"Xortex Solar",
+  "background":"#090B0F",
+  "foreground":"#EAEDF0",
+  "cursor":"#FFB547",
+  "selection_background":"#47341C",
+  "selection_foreground":"#FFE2B5",
+  "ansi16":["#171B22","#EA7584","#79CA9A","#E6AD58","#82A8E8","#C19BE5","#68C8CA","#D6DCE5","#697484","#FF9CA6","#A0E4B9","#FFD083","#ACC8FF","#D9B9FF","#99E2E4","#FFFFFF"]
+}

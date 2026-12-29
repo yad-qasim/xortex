@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Xortex
+Comment=Xortex Labwc Wayland session
+Exec=labwc
+Type=Application
+DesktopNames=Labwc

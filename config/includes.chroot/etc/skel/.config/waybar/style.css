@@ -1,0 +1,48 @@
+/* Xortex waybar: glassy dark with Kurdish flag accents */
+@define-color bg rgba(18, 20, 28, 0.85);
+@define-color fg #e8e6e3;
+@define-color dim #8a8f9a;
+@define-color red #d7263d;
+@define-color gold #d4af37;
+@define-color green #2e8b57;
+
+* {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 12px;
+    color: @fg;
+}
+
+window#waybar {
+    background: @bg;
+    border-bottom: 2px solid @gold;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @dim;
+    border: none;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: @gold;
+    border-bottom: 2px solid @red;
+}
+
+#workspaces button:hover {
+    color: @fg;
+}
+
+#clock {
+    color: @gold;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#tray, #pulseaudio, #network, #battery {
+    padding: 0 10px;
+}
+
+#battery.warning { color: @gold; }
+#battery.critical { color: @red; }
+#network.disconnected { color: @red; }

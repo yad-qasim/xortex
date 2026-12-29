@@ -1,0 +1,58 @@
+#!/bin/sh
+# Xortex boot branding: splash images, GRUB/syslinux titles, remove Debian installer entries.
+# Runs with cwd = binary/ (ISO root staging) during binary stage.
+set -e
+
+# --- 1) splash images (GRUB + syslinux) ---
+WALLPAPER=""
+for cand in ../chroot/usr/share/backgrounds/xortex/xortex-solar-core.png \
+            chroot/usr/share/backgrounds/xortex/xortex-solar-core.png \
+            /usr/share/backgrounds/xortex/xortex-solar-core.png; do
+    if [ -f "$cand" ]; then WALLPAPER="$cand"; break; fi
+done
+if [ -n "$WALLPAPER" ]; then
+    [ -d boot/grub ] && cp "$WALLPAPER" boot/grub/splash.png && chmod 644 boot/grub/splash.png
+    [ -d isolinux ] && cp "$WALLPAPER" isolinux/splash.png && chmod 644 isolinux/splash.png
+fi
+
+# --- 2) GRUB entries: Xortex titles, drop Debian installer block ---
+if [ -f boot/grub/grub.cfg ]; then
+    sed -i 's/menuentry "Live system (amd64)"/menuentry "Xortex"/' boot/grub/grub.cfg
+    sed -i 's/menuentry "Live system (amd64 fail-safe mode)"/menuentry "Xortex (fail-safe mode)"/' boot/grub/grub.cfg
+    sed -i '/^\s*linux /s/$/ hostname=xortex/' boot/grub/grub.cfg
+    # delete the "# Installer (if any)" ... "fi" block
+    sed -i '/^# Installer/,/^fi$/d' boot/grub/grub.cfg
+    chmod 644 boot/grub/grub.cfg
+fi
+
+# GRUB theme title
+if [ -f boot/grub/live-theme/theme.txt ]; then
+    sed -i 's/^title-text:.*/title-text: "Xortex"/' boot/grub/live-theme/theme.txt
+    chmod 644 boot/grub/live-theme/theme.txt
+fi
+
+# Kill installer payload entries + payloads (slims the ISO)
+rm -f boot/grub/install_start.cfg boot/grub/install.cfg isolinux/install.cfg 2>/dev/null || true
+rm -rf install dists 2>/dev/null || true
+
+# --- 3) syslinux menu ---
+if [ -f isolinux/menu.cfg ]; then
+    sed -i '/^include install.cfg/d' isolinux/menu.cfg
+    sed -i 's/^menu title.*/menu title Xortex/' isolinux/menu.cfg
+    chmod 644 isolinux/menu.cfg
+fi
+if [ -f isolinux/live.cfg ]; then
+    sed -i 's/menu label \^Live system (amd64)/menu label \^Xortex/' isolinux/live.cfg
+    sed -i 's/menu label Live system (amd64 fail-safe mode)/menu label Xortex (fail-safe mode)/' isolinux/live.cfg
+    sed -i '/^append /s/$/ hostname=xortex/' isolinux/live.cfg
+    chmod 644 isolinux/live.cfg
+fi
+# syslinux selection highlight: Debian blue -> Xortex red
+if [ -f isolinux/stdmenu.cfg ]; then
+    sed -i 's/#76a1d0ff/#d7263dff/g' isolinux/stdmenu.cfg
+    chmod 644 isolinux/stdmenu.cfg
+fi
+
+# --- 4) volume label info ---
+mkdir -p .disk 2>/dev/null || true
+echo "Xortex 1.0 (amd64) - live" > .disk/info 2>/dev/null || true

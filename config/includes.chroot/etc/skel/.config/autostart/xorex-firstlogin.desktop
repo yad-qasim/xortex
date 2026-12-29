@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Xortex first login setup
+Exec=/usr/local/bin/xortex-firstlogin
+Hidden=false
+X-KDE-autostart-phase=1

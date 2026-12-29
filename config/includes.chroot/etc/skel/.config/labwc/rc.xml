@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <reuseOutputMode>no</reuseOutputMode>
+  </core>
+
+  <theme>
+    <name>Xortex</name>
+    <cornerRadius>10</cornerRadius>
+    <font place="ActiveWindow">
+      <name>Noto Sans</name>
+      <size>10</size>
+    </font>
+    <font place="InactiveWindow">
+      <name>Noto Sans</name>
+      <size>10</size>
+    </font>
+  </theme>
+
+  <keyboard>
+    <numlock>on</numlock>
+    <keybind key="W-Return">
+      <action name="Execute"><command>foot</command></action>
+    </keybind>
+    <keybind key="W-d">
+      <action name="Execute"><command>wofi --show drun</command></action>
+    </keybind>
+    <keybind key="W-S-Return">
+      <action name="Execute"><command>thunar</command></action>
+    </keybind>
+    <keybind key="W-q">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="W-f">
+      <action name="ToggleFullscreen"/>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute"><command>sh -c 'grim - | wl-copy'</command></action>
+    </keybind>
+    <keybind key="S-Print">
+      <action name="Execute"><command>sh -c 'grim -g "$(slurp)" - | wl-copy'</command></action>
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute"><command>swaylock</command></action>
+    </keybind>
+  </keyboard>
+
+  <mouse>
+    <context mouseButton="right" location="Frame">
+      <action name="ShowMenu" menu="client-menu"/>
+    </context>
+  </mouse>
+
+  <environment>
+    <variable name="XCURSOR_THEME">Adwaita</variable>
+    <variable name="XCURSOR_SIZE">24</variable>
+    <variable name="QT_QPA_PLATFORMTHEME">qt6ct</variable>
+    <variable name="QT_QPA_PLATFORM">wayland</variable>
+    <variable name="GDK_BACKEND">wayland</variable>
+    <variable name="XDG_CURRENT_DESKTOP">labwc</variable>
+    <variable name="MOZ_ENABLE_WAYLAND">1</variable>
+  </environment>
+</labwc_config>

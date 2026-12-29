@@ -1,0 +1,13 @@
+NAME="Xortex"
+PRETTY_NAME="Xortex 1.3 Solar"
+ID=xortex
+ID_LIKE=debian
+VERSION="1.3 (Solar)"
+VERSION_ID="1.3"
+VERSION_CODENAME=solar
+HOME_URL="https://yadqasim.dev"
+DOCUMENTATION_URL="https://github.com/yad-qasim/xortex"
+SUPPORT_URL="https://github.com/yad-qasim/xortex"
+BUG_REPORT_URL="https://github.com/yad-qasim/xortex/issues"
+LOGO=xortex-logo
+ANSI_COLOR="1;33"

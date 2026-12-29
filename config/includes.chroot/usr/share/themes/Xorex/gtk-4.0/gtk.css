@@ -1,0 +1,208 @@
+/* Xortex — Kurdish-inspired dark glassy theme (GTK3) */
+
+* {
+    caret-color: #e8e6e3;
+}
+
+window, .background {
+    background-color: #16181f;
+    color: #e8e6e3;
+}
+
+.background {
+    background-image: none;
+}
+
+*:disabled {
+    color: alpha(currentColor, 0.45);
+}
+
+*:selected {
+    background-color: alpha(#d7263d, 0.85);
+    color: #ffffff;
+}
+
+headerbar, .titlebar {
+    background-color: #1c1f28;
+    background-image: none;
+    border: none;
+    box-shadow: 0 1px 3px alpha(#000000, 0.5);
+    padding: 6px 8px;
+}
+
+headerbar:backdrop, .titlebar:backdrop {
+    background-color: #181b22;
+    color: alpha(#e8e6e3, 0.6);
+}
+
+button {
+    background-color: #262a35;
+    background-image: none;
+    border: 1px solid #333947;
+    border-radius: 8px;
+    color: #e8e6e3;
+    padding: 6px 14px;
+    box-shadow: 0 1px 2px alpha(#000000, 0.4);
+}
+
+button:hover {
+    background-color: #2e3340;
+    border-color: #d7263d;
+}
+
+button:active, button:checked {
+    background-color: #d7263d;
+    border-color: #d7263d;
+    color: #ffffff;
+}
+
+button.suggested-action, button.image-button.text-button:hover {
+    background-color: #d7263d;
+    border-color: #d7263d;
+    color: #ffffff;
+}
+
+button.destructive-action {
+    background-color: #7a1f2b;
+    border-color: #a12733;
+    color: #ffd9dd;
+}
+
+entry, textview text, spinbutton, combobox entry {
+    background-color: #101218;
+    color: #e8e6e3;
+    border: 1px solid #333947;
+    border-radius: 8px;
+    padding: 6px 10px;
+    box-shadow: inset 0 1px 3px alpha(#000000, 0.5);
+}
+
+entry:focus, textview text:focus {
+    border-color: #d7263d;
+    box-shadow: inset 0 1px 3px alpha(#000000, 0.5), 0 0 0 1px alpha(#d7263d, 0.5);
+}
+
+list row, .view row {
+    border-radius: 6px;
+    margin: 1px 4px;
+    padding: 4px 8px;
+}
+
+list row:hover, .view row:hover {
+    background-color: alpha(#ffffff, 0.05);
+}
+
+list row:selected, .view row:selected {
+    background-color: #d7263d;
+    color: #ffffff;
+}
+
+notebook header {
+    background-color: #1c1f28;
+}
+
+notebook header tab {
+    background-color: #20242e;
+    border: 1px solid #2c313d;
+    border-radius: 8px 8px 0 0;
+    color: #b8bcc7;
+    padding: 6px 14px;
+}
+
+notebook header tab:checked {
+    background-color: #16181f;
+    color: #e8e6e3;
+    border-color: #333947;
+    box-shadow: inset 0 -2px 0 #d7263d;
+}
+
+menu, .menu, popover, .popover, tooltip {
+    background-color: #1e212b;
+    color: #e8e6e3;
+    border: 1px solid #333947;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 6px 20px alpha(#000000, 0.6);
+}
+
+menuitem:hover, .menuitem:hover {
+    background-color: #d7263d;
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+separator {
+    background-color: #333947;
+    min-height: 1px;
+}
+
+progressbar trough {
+    background-color: #101218;
+    border-radius: 6px;
+    min-height: 8px;
+}
+
+progressbar progress {
+    background-color: #d7263d;
+    background-image: none;
+    border-radius: 6px;
+}
+
+scale trough {
+    background-color: #101218;
+    border-radius: 8px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background-color: #d7263d;
+    border-radius: 8px;
+}
+
+scale slider {
+    background-color: #e8e6e3;
+    border: 2px solid #d7263d;
+    border-radius: 10px;
+    min-height: 14px;
+    min-width: 14px;
+    box-shadow: 0 1px 3px alpha(#000000, 0.5);
+}
+
+check, radio {
+    accent-color: #d7263d;
+}
+
+switch {
+    border-radius: 12px;
+}
+
+switch:checked {
+    background-color: #d7263d;
+}
+
+dialog {
+    background-color: #1c1f28;
+    color: #e8e6e3;
+    border: 1px solid #333947;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px alpha(#000000, 0.7);
+}
+
+sidebar {
+    background-color: #181b22;
+    border: none;
+    box-shadow: inset -1px 0 0 #2c313d;
+}
+
+.sidebar row:selected {
+    background-color: #d7263d;
+    color: #ffffff;
+}
+
+label {
+    color: #c9cdd8;
+}
+
+.link, .accent {
+    color: #d7263d;
+}

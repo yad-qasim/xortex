@@ -1,0 +1,39 @@
+/* Reference tokens; adapt to actual desktop toolkit. */
+:root, [data-theme="dark"] {
+  --xortex-background: #090B0F;
+  --xortex-surface: #171B22;
+  --xortex-surface-raised: #222831;
+  --xortex-border: #343D49;
+  --xortex-text: #EAEDF0;
+  --xortex-text-secondary: #929AA5;
+  --xortex-accent: #FFB547;
+  --xortex-accent-hover: #FFD083;
+  --xortex-accent-pressed: #E89B31;
+  --xortex-on-accent: #090B0F;
+  --xortex-focus: #FFB547;
+  --xortex-selection: #47341C;
+  --xortex-on-selection: #FFE2B5;
+  --xortex-success: #79D8A3;
+  --xortex-warning: #FFB547;
+  --xortex-error: #FF8391;
+  --xortex-info: #83B9FF;
+}
+[data-theme="light"] {
+  --xortex-background: #F7F5F1;
+  --xortex-surface: #FFFFFF;
+  --xortex-surface-raised: #F0ECE6;
+  --xortex-border: #CBC4BA;
+  --xortex-text: #171B22;
+  --xortex-text-secondary: #545C67;
+  --xortex-accent: #925400;
+  --xortex-accent-hover: #754200;
+  --xortex-accent-pressed: #593200;
+  --xortex-on-accent: #FFFFFF;
+  --xortex-focus: #925400;
+  --xortex-selection: #FCE0B5;
+  --xortex-on-selection: #493007;
+  --xortex-success: #176D43;
+  --xortex-warning: #925400;
+  --xortex-error: #AE2438;
+  --xortex-info: #175B9E;
+}

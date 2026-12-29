@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+# Fast, friendly bashrc additions for the live user skel
+cat >> /etc/skel/.bashrc <<'EOF'
+
+# Xortex additions
+if [ -f /usr/bin/fastfetch ]; then
+    fastfetch --logo none 2>/dev/null || true
+fi
+alias update='sudo apt update && sudo apt full-upgrade'
+EOF
+
+# Make skel dotfiles sane permissions
+chmod 644 /etc/skel/.bashrc /etc/skel/.gtkrc-2.0 2>/dev/null || true
+chmod 755 /etc/skel/.config/labwc/autostart 2>/dev/null || true
+
+# Xortex desktop wallpaper alternatives dir
+mkdir -p /usr/share/backgrounds/xortex

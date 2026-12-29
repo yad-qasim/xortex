@@ -1,0 +1,21 @@
+#!/bin/sh
+# Xortex first-login welcome - shows once per boot
+export GDK_BACKEND=wayland
+MARKER="$HOME/.config/.xortex-welcomed"
+[ -f "$MARKER" ] && exit 0
+touch "$MARKER" 2>/dev/null
+
+yad --info \
+    --title="Xortex" \
+    --width=560 --height=340 --center \
+    --text-align=center \
+    --text="<big><b>Welcome to Xortex</b></big>
+<i>بەخێربێیت بۆ Xortex</i>
+
+A fast, lightweight, Kurdish-friendly Linux.
+سیستەمێکی خێرا و سووک.
+
+<b>Open apps:</b> click <b>Xortex</b> in the top-left bar
+<b>Terminal:</b> Super + Enter      <b>Files:</b> Super + Shift + Enter
+<b>Launcher:</b> Super + D          <b>Close window:</b> Super + Q" \
+    --button="Get started!go-next":0 2>/dev/null &

@@ -1,0 +1,72 @@
+#!/bin/sh
+set -e
+
+# Plymouth boot splash: enable framebuffer + Xortex-ish theme
+mkdir -p /etc/initramfs-tools/conf.d
+echo "FRAMEBUFFER=y" > /etc/initramfs-tools/conf.d/splash
+echo "SPLASH=y" >> /etc/initramfs-tools/conf.d/splash
+# Complete xortex plymouth theme from spinfinity assets (white spinner art), then activate
+if [ -d /usr/share/plymouth/themes/xortex ] && [ -d /usr/share/plymouth/themes/spinfinity ]; then
+    cp -n /usr/share/plymouth/themes/spinfinity/box.png /usr/share/plymouth/themes/spinfinity/bullet.png \
+          /usr/share/plymouth/themes/spinfinity/capslock.png /usr/share/plymouth/themes/spinfinity/entry.png \
+          /usr/share/plymouth/themes/spinfinity/keyboard.png /usr/share/plymouth/themes/spinfinity/keymap-render.png \
+          /usr/share/plymouth/themes/spinfinity/lock.png /usr/share/plymouth/themes/xortex/ 2>/dev/null || true
+    cp -n /usr/share/plymouth/themes/spinfinity/throbber-*.png /usr/share/plymouth/themes/xortex/ 2>/dev/null || true
+    chmod -R a+r /usr/share/plymouth/themes/xortex 2>/dev/null || true
+fi
+plymouth-set-default-theme --rebuild-initrd xortex 2>/dev/null || \
+plymouth-set-default-theme xortex 2>/dev/null || true
+
+# SDDM: create "Xortex" theme from maldives, swap wallpaper + name
+if [ -d /usr/share/sddm/themes/maldives ] && [ ! -d /usr/share/sddm/themes/xortex ]; then
+    cp -r /usr/share/sddm/themes/maldives /usr/share/sddm/themes/xortex
+    # Replace the theme's default background image(s) with Xortex wallpaper
+    find /usr/share/sddm/themes/xortex -type f \( -iname "*.png" -o -iname "*.jpg" \) \
+        -size +50k -exec cp /usr/share/backgrounds/xortex/xortex-wallpaper.png {} \; 2>/dev/null || true
+    sed -i 's/^name=.*/name=Xortex/' /usr/share/sddm/themes/xortex/metadata.desktop 2>/dev/null || true
+    # Set as default theme
+    mkdir -p /etc/sddm.conf.d
+    printf '[Theme]\nCurrent=xortex\n' > /etc/sddm.conf.d/xortex.conf
+fi
+
+# Keyboard: US default; Kurdish layouts remain available via xkb-data
+cat > /etc/default/keyboard <<'EOF'
+XKBMODEL="pc105"
+XKBLAYOUT="us"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"
+EOF
+
+# Console font: include Noto for broader glyph coverage
+echo "FONTFACE=Terminus" > /etc/default/console-setup
+
+# Privacy & security hardening
+cat > /etc/sysctl.d/99-xortex.conf <<'EOF'
+# Xortex network hardening
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+EOF
+
+# Firewall: deny incoming, allow outgoing (enabled for live + installed)
+ufw --force reset >/dev/null 2>&1 || true
+ufw default deny incoming >/dev/null 2>&1 || true
+ufw default allow outgoing >/dev/null 2>&1 || true
+ufw --force enable >/dev/null 2>&1 || true
+
+# Reduce fingerprinting: no whoopsie/error reporting
+apt-get remove -y whoopsie apport 2>/dev/null || true
+echo 'DISABLE_WHOOPSIE=1' > /etc/default/whoopsie 2>/dev/null || true

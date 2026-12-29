@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+lb config noauto \
+    --distribution trixie \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --security true \
+    --updates true \
+    --backports true \
+    --binary-images iso-hybrid \
+    --chroot-squashfs-compression-type gzip \
+    --bootappend-live "boot=live components quiet splash" \
+    --iso-application "Xorex" \
+    --iso-volume "XOREX" \
+    --iso-publisher "Xorex Project" \
+    --iso-preparer "Xorex Project" \
+    --debian-installer live \
+    --apt-recommends true \
+    --apt-indices true \
+    --linux-packages "linux-image linux-headers" \
+    --linux-flavours amd64 \
+    --memtest memtest86+ \
+    --win32-loader false \
+    --hdd-label XOREX \
+    --hostname xorex \
+    --hdd-size 8g \
+    "${@}"

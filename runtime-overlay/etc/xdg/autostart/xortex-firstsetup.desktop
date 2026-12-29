@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Xortex First Setup
+Exec=/usr/local/bin/xortex-firstsetup.sh
+X-KDE-autostart-phase=2
+NoDisplay=true
